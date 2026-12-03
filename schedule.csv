@@ -1,0 +1,4 @@
+Sat Name,Catalog No,Rise Date,Rise AZ (deg),Rise EL (deg),Set Date,Set AZ (deg),Set EL (deg),Duration (s),Max Range (km),Culmination AZ (deg),Culmination EL (deg),Culmination Range (km),Culmination Date
+TEST-01,90000,2026-11-20 03:17:25,,,2026-11-20 03:27:25,,,600,,177.35,55.68,,2026-11-20 03:22:25
+TEST-02,90001,2026-11-20 03:20:25,,,2026-11-20 03:30:25,,,600,,168.12,48.81,,2026-11-20 03:25:25
+TEST-03,90002,2026-11-20 03:23:25,,,2026-11-20 03:33:25,,,600,,355.62,68.43,,2026-11-20 03:28:25

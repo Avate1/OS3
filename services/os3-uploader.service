@@ -1,0 +1,14 @@
+[Unit]
+Description=OS3 image uploader and gallery builder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+Environment=OS3_ROOT=@OS3_ROOT@
+EnvironmentFile=-/etc/os3/secrets.env
+WorkingDirectory=@OS3_ROOT@
+ExecStart=/usr/bin/python3 @OS3_ROOT@/bin/uploader.py
+StandardOutput=append:@OS3_ROOT@/logs/uploader.log
+StandardError=append:@OS3_ROOT@/logs/uploader.log

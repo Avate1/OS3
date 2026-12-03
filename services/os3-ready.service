@@ -1,0 +1,14 @@
+[Unit]
+Description=OS3 boot-to-ready timer (logs time until GPS/PPS lock)
+After=chrony.service gpsd.service
+Wants=chrony.service gpsd.service
+
+[Service]
+Type=oneshot
+User=@USER@
+Environment=OS3_ROOT=@OS3_ROOT@
+WorkingDirectory=@OS3_ROOT@
+ExecStart=/usr/bin/python3 @OS3_ROOT@/bin/boot_ready.py
+
+[Install]
+WantedBy=multi-user.target

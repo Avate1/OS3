@@ -1,0 +1,13 @@
+[Unit]
+Description=OS3 GPIO safe state at boot (Jake Heath's boot.py: motor drivers disabled)
+DefaultDependencies=no
+After=local-fs.target
+Before=os3-ready.service os3-pipeline.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=@OS3_ROOT@/os3_v1.0-main
+ExecStart=/usr/bin/python3 @OS3_ROOT@/os3_v1.0-main/boot.py
+
+[Install]
+WantedBy=multi-user.target

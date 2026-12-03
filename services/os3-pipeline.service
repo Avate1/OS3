@@ -1,0 +1,27 @@
+[Unit]
+Description=OS3 autonomous observation pipeline
+After=network-online.target chrony.service gpsd.service os3-ready.service
+Wants=chrony.service gpsd.service
+StartLimitIntervalSec=3600
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+User=@USER@
+Environment=OS3_ROOT=@OS3_ROOT@
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/os3/secrets.env
+WorkingDirectory=@OS3_ROOT@
+ExecStart=/usr/bin/python3 @OS3_ROOT@/bin/os3_pipeline.py
+Restart=on-failure
+RestartSec=120
+# exit 3 = night completed with some failed shots: do not restart (would re-home the mount)
+RestartPreventExitStatus=3
+TimeoutStartSec=14h
+StandardOutput=append:@OS3_ROOT@/logs/pipeline.log
+StandardError=append:@OS3_ROOT@/logs/pipeline.log
+# after every run: email the summary, then (if [power] mode allows) power off until the next night.
+# '+' runs power.py as root (needed for the RTC alarm and poweroff); both no-op unless configured.
+ExecStopPost=-/usr/bin/python3 @OS3_ROOT@/bin/telemetry.py
+ExecStopPost=-/usr/bin/python3 @OS3_ROOT@/bin/notify.py --run-report
+ExecStopPost=-+/usr/bin/python3 @OS3_ROOT@/bin/power.py sleep

@@ -1,0 +1,10 @@
+[Unit]
+Description=Run OS3 uploader hourly
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=1h
+Unit=os3-uploader.service
+
+[Install]
+WantedBy=timers.target

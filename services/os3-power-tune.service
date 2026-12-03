@@ -1,0 +1,12 @@
+[Unit]
+Description=OS3 idle power savings (LEDs, Bluetooth, CPU governor; undone by reboot)
+After=multi-user.target
+
+[Service]
+Type=oneshot
+Environment=OS3_ROOT=@OS3_ROOT@
+WorkingDirectory=@OS3_ROOT@
+ExecStart=/usr/bin/python3 @OS3_ROOT@/bin/power.py tune
+
+[Install]
+WantedBy=multi-user.target

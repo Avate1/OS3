@@ -1,0 +1,11 @@
+[Unit]
+Description=OS3 telemetry every 5 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=30s
+Unit=os3-telemetry.service
+
+[Install]
+WantedBy=timers.target

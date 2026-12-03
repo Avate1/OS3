@@ -1,0 +1,12 @@
+cache/
+__pycache__/
+*.pyc
+logs/observations_*.csv
+logs/.alert_state.json
+
+# runtime output (not source)
+images/
+uploaded/
+logs/*.csv
+logs/system.log
+logs/.uploader.lock

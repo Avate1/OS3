@@ -1,0 +1,13 @@
+[Unit]
+Description=OS3 station telemetry snapshot (temperature, power, disk, timing, GPS)
+After=chrony.service gpsd.service
+
+[Service]
+Type=oneshot
+User=@USER@
+Environment=OS3_ROOT=@OS3_ROOT@
+EnvironmentFile=-/etc/os3/secrets.env
+WorkingDirectory=@OS3_ROOT@
+ExecStart=/usr/bin/python3 @OS3_ROOT@/bin/telemetry.py
+StandardOutput=append:@OS3_ROOT@/logs/telemetry.log
+StandardError=append:@OS3_ROOT@/logs/telemetry.log

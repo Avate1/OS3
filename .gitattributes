@@ -1,0 +1,7 @@
+# Force Linux line endings so scripts still run on the Pi after editing on Windows
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.cr2 binary
+*.cr3 binary
+*.nef binary
